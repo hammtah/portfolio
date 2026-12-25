@@ -42,49 +42,6 @@ const statusMeta = [availability?.timezone, availability?.responseTime && `repli
       )
     }
 
-    <form class="flex flex-col gap-stack-md" data-contact-form>
-      <div class="flex flex-col gap-1">
-        <label class="font-label-sm text-label-sm text-secondary uppercase" for="name">Name</label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          required
-          placeholder="Jane Doe"
-          class="contact-input py-2 px-0 w-full font-body-md text-body-md text-primary placeholder:text-outline-variant bg-transparent"
-        />
-      </div>
-      <div class="flex flex-col gap-1">
-        <label class="font-label-sm text-label-sm text-secondary uppercase" for="email">Email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          required
-          placeholder="jane@example.com"
-          class="contact-input py-2 px-0 w-full font-body-md text-body-md text-primary placeholder:text-outline-variant bg-transparent"
-        />
-      </div>
-      <div class="flex flex-col gap-1">
-        <label class="font-label-sm text-label-sm text-secondary uppercase" for="message">Message</label>
-        <textarea
-          id="message"
-          name="message"
-          rows="4"
-          required
-          placeholder={`Hello ${author}, I'd like to talk about...`}
-          class="contact-input py-2 px-0 w-full font-body-md text-body-md text-primary placeholder:text-outline-variant bg-transparent resize-none"
-        ></textarea>
-      </div>
-      <button
-        type="submit"
-        class="border border-primary bg-surface-container-lowest text-primary font-label-md text-label-md py-3 px-6 hover:bg-primary hover:text-on-primary transition-colors"
-      >
-        Send message
-      </button>
-      <p class="text-label-sm font-label-sm text-secondary hidden" data-contact-status></p>
-    </form>
-
     {
       connectLinks.length > 0 && (
         <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 pt-stack-md border-t border-outline-variant">
@@ -106,18 +63,6 @@ const statusMeta = [availability?.timezone, availability?.responseTime && `repli
 </PortfolioLayout>
 
 <style>
-  .contact-input {
-    border: none;
-    border-bottom: 1px solid var(--color-outline-variant);
-    border-radius: 0;
-  }
-
-  .contact-input:focus {
-    outline: none;
-    border-bottom: 2px solid var(--color-primary);
-    box-shadow: none;
-  }
-
   .status-dot {
     width: 8px;
     height: 8px;
@@ -137,31 +82,3 @@ const statusMeta = [availability?.timezone, availability?.responseTime && `repli
     background: #97c459;
   }
 </style>
-
-<script is:inline define:vars={{ siteEmail: themeConfig.site.social.email }}>
-  function initContactForm() {
-    const form = document.querySelector('[data-contact-form]')
-    const status = document.querySelector('[data-contact-status]')
-    if (!form || form.dataset.contactInit) return
-    form.dataset.contactInit = '1'
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault()
-      const data = new FormData(form)
-      const name = String(data.get('name') || '')
-      const email = String(data.get('email') || '')
-      const message = String(data.get('message') || '')
-
-      const subject = encodeURIComponent(`Message from ${name} via portfolio site`)
-      const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`)
-      window.location.href = `mailto:${siteEmail}?subject=${subject}&body=${body}`
-
-      if (status) {
-        status.textContent = 'Opening your email client…'
-        status.classList.remove('hidden')
-      }
-    })
-  }
-
-  document.addEventListener('astro:page-load', initContactForm)
-</script>
